@@ -1117,6 +1117,30 @@ footer span { color: var(--cyan); }
   .about-intro, .stage-header { padding: 1.6rem; }
   .actu-item { flex-direction: column; gap: 0.3rem; }
 }
+
+/* --- Ajouts déc. 2026 : archive de veille, sources, totaux, schéma du lab, mentions légales --- */
+.actu-archive { margin-top: 1.2rem; }
+.actu-archive summary { cursor: pointer; font-family: var(--font-c); font-size: 0.8rem; color: var(--blue2); padding: 0.8rem 1rem; border: 1px dashed var(--border); border-radius: var(--radius); list-style: none; }
+.actu-archive summary::-webkit-details-marker { display: none; }
+.actu-archive summary::before { content: "＋ "; }
+.actu-archive[open] summary::before { content: "－ "; }
+.actu-archive summary:hover { border-color: var(--cyan); color: var(--cyan); }
+.actu-archive .actu-list { margin-top: 1rem; }
+.actu-archive .actu-item { opacity: 1 !important; transform: none !important; }
+.veille-sources { margin-top: 1.2rem; font-size: 0.82rem; color: var(--grey); line-height: 1.7; }
+.veille-sources strong { color: var(--white); }
+.synth-table tfoot td { font-family: var(--font-c); font-size: 0.78rem; color: var(--cyan); font-weight: 600; border-top: 2px solid var(--blue); background: rgba(0,212,255,0.05); }
+.synth-table tfoot td:first-child { color: var(--white); font-family: var(--font-b); }
+.lab-figure { margin: 2.5rem 0 2rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; }
+.lab-head { max-width: 760px; margin-bottom: 1.2rem; }
+.lab-tag { font-family: var(--font-c); font-size: 0.7rem; color: var(--gold); letter-spacing: 0.08em; }
+.lab-head h3 { font-family: var(--font-h); color: var(--white); font-size: 1.15rem; margin: 0.4rem 0; }
+.lab-head p { font-size: 0.88rem; color: var(--grey); line-height: 1.7; }
+.lab-figure svg { width: 100%; height: auto; display: block; }
+.actu-item .actu-date { min-width: 100px; flex-shrink: 0; }
+footer .legal { margin-top: 0.8rem; font-size: 0.72rem; }
+footer .legal summary { cursor: pointer; color: var(--blue2); }
+footer .legal p { max-width: 720px; margin: 0.6rem auto 0; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -1156,7 +1180,7 @@ footer span { color: var(--cyan); }
         Étudiant en <strong>2e année de BTS SIO – Option SISR</strong> · Administration Systèmes & Réseaux
       </p>
       <p class="hero-desc">
-        Passionné par la cybersécurité et les infrastructures réseau, je développe mes compétences en administration systèmes, configuration réseau et sécurité des SI, en formation au Lycée Paul Lapie et sur le terrain, après un premier stage à la DSI de la mairie de Saint-Ouen-sur-Seine.
+        Je me forme à l'administration des systèmes et des réseaux, avec un objectif : travailler dans la cybersécurité, d'abord en SOC.
       </p>
       <div class="hero-chips">
         <span class="chip">Cybersécurité</span>
@@ -1190,33 +1214,27 @@ footer span { color: var(--cyan); }
   <div class="about-grid" style="margin-top:2.5rem;">
     <div class="about-intro" style="grid-column:1/-1;">
       <p>
-        Je m'appelle <strong>Ilyass BEN EL MEKKI</strong> et je suis en <strong>deuxième année de BTS SIO option SISR</strong> au Lycée Paul Lapie à Courbevoie. Après mon baccalauréat général obtenu en 2025 au Lycée Auguste Blanqui (Saint-Ouen-sur-Seine), j'ai choisi de m'orienter vers l'informatique — un domaine qui me passionne depuis plusieurs années — avec un focus particulier sur les <strong>réseaux, la sécurité et l'administration systèmes</strong>.
+        Je suis en <strong>deuxième année de BTS SIO option SISR</strong> au lycée Paul Lapie, après un bac général obtenu en 2025 à Saint-Ouen-sur-Seine. Ce qui me passionne : les <strong>réseaux, la sécurité et l'administration systèmes</strong>.
         <br><br>
-        En fin de première année, j'ai effectué un <strong>stage de six semaines à la DSI de la mairie de Saint-Ouen-sur-Seine</strong> : support aux utilisateurs, déploiement de postes et découverte de l'administration réseau, au service d'environ 1 000 agents. Je recherche aujourd'hui mon stage de deuxième année, <strong>du 22 février au 26 mars 2027</strong>, en administration systèmes et réseaux.
-        <br><br>
-        Curieux, rigoureux et persévérant, je m'investis pleinement dans mes TP et projets pour acquérir des compétences concrètes et directement applicables en entreprise. Je pratique également une veille régulière, notamment en cybersécurité.
+        Après un <strong>stage de six semaines à la DSI de la mairie de Saint-Ouen-sur-Seine</strong>, je recherche mon stage de deuxième année en cybersécurité, du 22 février au 26 mars 2027. En parallèle, je monte mes propres labs (Active Directory, pfSense) et je prépare la certification Microsoft SC-900. Mon objectif : devenir analyste SOC.
       </p>
     </div>
 
     <div class="about-card fade-in">
       <h3>🎯 Pourquoi le BTS SIO ?</h3>
       <ul>
-        <li>Passion pour les réseaux et la sécurité informatique depuis le lycée</li>
-        <li>Envie de comprendre le fonctionnement réel des infrastructures SI</li>
-        <li>Formation professionnalisante avec des TP concrets</li>
-        <li>Débouchés nombreux dans un secteur en forte demande</li>
-        <li>Tremplin vers un bac+3 puis une école d'ingénieur</li>
+        <li>Comprendre comment fonctionnent vraiment les réseaux et les serveurs</li>
+        <li>Une formation concrète, avec beaucoup de TP</li>
+        <li>Un tremplin vers un bac+3 en cybersécurité</li>
       </ul>
     </div>
 
     <div class="about-card fade-in">
       <h3>🚀 Objectif professionnel</h3>
       <ul>
-        <li>À court terme : valider mon BTS SIO SISR avec mention</li>
-        <li>Stage 1re année : DSI de la mairie de Saint-Ouen-sur-Seine ✅</li>
-        <li>Stage 2e année : du <strong>22 février au 26 mars 2027</strong> (recherche en cours)</li>
-        <li>À moyen terme : bac+3 en alternance, cybersécurité ou réseaux</li>
-        <li>À long terme : Ingénieur Sécurité / Administrateur réseau senior</li>
+        <li>Valider mon BTS SIO SISR en 2027</li>
+        <li>Septembre 2027 : bac+3 en alternance en cybersécurité</li>
+        <li>Devenir analyste SOC, puis me spécialiser en réponse à incident</li>
       </ul>
     </div>
 
@@ -1294,7 +1312,7 @@ footer span { color: var(--cyan); }
   <div class="sisr-highlight fade-in" style="margin-top:2.5rem;">
     <h3>⚡ Pourquoi l'option SISR, et ce que j'y apprends</h3>
     <p style="font-size:0.88rem;color:#9ab0c8;line-height:1.8;margin-bottom:1.2rem;">
-      Le BTS SIO propose deux options : SLAM, orientée développement, et <strong style="color:var(--cyan);">SISR</strong>, orientée infrastructures. J'ai choisi SISR parce que ce qui m'intéresse, c'est de faire fonctionner et de sécuriser un système d'information : serveurs, réseau, postes et utilisateurs.
+      Deux options : SLAM (développement) et <strong style="color:var(--cyan);">SISR</strong> (infrastructures). J'ai choisi SISR pour faire fonctionner et sécuriser un système d'information.
     </p>
     <div class="sisr-grid">
       <div class="sisr-item">Administration de serveurs Linux et Windows (Active Directory, GPO)</div>
@@ -1356,9 +1374,9 @@ footer span { color: var(--cyan); }
     <h3>Stagiaire technicien support informatique</h3>
     <div class="stage-org">DIRECTION DES SYSTÈMES D'INFORMATION · MAIRIE DE SAINT-OUEN-SUR-SEINE (93)</div>
     <p>
-      La DSI assure le fonctionnement et la sécurité du système d'information de la ville : support aux agents, gestion du parc informatique et téléphonique, infrastructure réseau et serveurs, logiciels métiers. Elle intervient à l'hôtel de ville comme sur l'ensemble des sites municipaux (écoles, piscine, centres de santé, commissariat…).
+      La DSI fait fonctionner et sécurise le système d'information de la ville, à l'hôtel de ville et sur tous les sites municipaux (écoles, piscine, centres de santé, commissariat).
       <br><br>
-      Encadré par <strong>M. Mohamed MOUSTAINE</strong>, directeur du service, j'ai travaillé en <strong>binôme tournant</strong> : chaque jour aux côtés d'un membre différent de l'équipe (techniciens support, administrateurs réseau, gestionnaires applicatifs), ce qui m'a donné une vision complète du fonctionnement d'une DSI de collectivité.
+      Encadré par <strong>M. Mohamed MOUSTAINE</strong>, directeur du service, j'ai travaillé en <strong>binôme tournant</strong> : chaque jour aux côtés d'un membre différent de l'équipe (techniciens support, administrateurs réseau, gestionnaires applicatifs).
     </p>
     <div class="stage-facts">
       <div class="stage-fact"><div class="num">6</div><div class="txt">semaines de stage en DSI municipale</div></div>
@@ -1382,8 +1400,8 @@ footer span { color: var(--cyan); }
       <h4>Support utilisateurs & helpdesk</h4>
       <ul>
         <li>Suivi des demandes d'assistance dans <strong>GLPI</strong>, de l'ouverture du ticket jusqu'à la résolution.</li>
-        <li>Diagnostic méthodique d'incidents matériels et logiciels : du branchement défectueux (station d'accueil, double écran, casque) au smartphone à sauvegarder puis réinitialiser.</li>
-        <li>Prise en main à distance avec <strong>RustDesk</strong> : configuration Outlook, installation de pilotes, accompagnement d'un agent en télétravail pour son accès VPN.</li>
+        
+        <li>Prise en main à distance avec <strong>RustDesk</strong>, dont l'accès VPN d'un agent en télétravail.</li>
       </ul>
       <div class="comp-row">
         <span class="comp-badge" title="Répondre aux incidents et aux demandes d'assistance et d'évolution">C2 · Incidents & assistance</span>
@@ -1394,8 +1412,8 @@ footer span { color: var(--cyan); }
       <div class="m-icon">💻</div>
       <h4>Déploiement de postes par image</h4>
       <ul>
-        <li>Installation de <strong>Windows 10/11</strong> à partir d'une image de référence par démarrage réseau (BIOS, Secure Boot, boot PXE en IPv4), environ 1 h par poste.</li>
-        <li>Préparation de kits complets pour 3 élus et installation de postes pour de nouveaux agents : profil utilisateur, mot de passe robuste, messagerie.</li>
+        <li>Installation de <strong>Windows 10/11</strong> depuis une image de référence par démarrage réseau (PXE).</li>
+        
         <li>Remplacement de postes à la piscine municipale en conservant les données des utilisateurs, puis <strong>5 mini-PC déployés en autonomie</strong>.</li>
       </ul>
       <div class="comp-row">
@@ -1410,7 +1428,7 @@ footer span { color: var(--cyan); }
       <ul>
         <li>Configuration et sécurisation de smartphones avec la solution MDM <strong>TinyMDM</strong>, dont le téléphone d'un élu.</li>
         <li>Installation de <strong>PaperCut</strong> sur les imprimantes du centre municipal de santé : impression sécurisée, le document n'est libéré qu'après authentification de l'agent.</li>
-        <li>Réinitialisation de mots de passe sur le portail agents.</li>
+        
       </ul>
       <div class="comp-row">
         <span class="comp-badge" title="Gérer le patrimoine informatique">C1 · Patrimoine informatique</span>
@@ -1424,8 +1442,8 @@ footer span { color: var(--cyan); }
       <ul>
         <li>Résolution d'incidents de connectivité : câbles Ethernet défectueux, poste connecté au Wi-Fi public au lieu du réseau interne.</li>
         <li>Participation au <strong>remplacement et à la configuration de deux switchs</strong> dans une école, avec les administrateurs réseau.</li>
-        <li>Découverte de la téléphonie sur IP (XiVO) et installation de téléphones IP.</li>
-        <li>Panne au commissariat dont l'origine était externe : j'ai appris à identifier quand il faut escalader vers l'opérateur.</li>
+        
+        <li>Panne externe au commissariat : savoir quand escalader vers l'opérateur.</li>
       </ul>
       <div class="comp-row">
         <span class="comp-badge" title="Répondre aux incidents et aux demandes d'assistance et d'évolution">C2 · Incidents & assistance</span>
@@ -1437,7 +1455,7 @@ footer span { color: var(--cyan); }
       <div class="m-icon">🖥️</div>
       <h4>Administration systèmes & réseau (observation)</h4>
       <ul>
-        <li>Journée aux côtés d'un administrateur réseau : supervision avec <strong>Zabbix</strong>, gestion des comptes dans <strong>Active Directory</strong>, administration en <strong>PowerShell</strong> et en <strong>SSH</strong>, bureau à distance, machines virtuelles.</li>
+        <li>Journée avec un administrateur réseau : <strong>Zabbix</strong>, <strong>Active Directory</strong>, <strong>PowerShell</strong>, <strong>SSH</strong>.</li>
         <li>Visite de la salle serveur : serveurs de fichiers et de messagerie, sauvegardes, équipements actifs (switchs, routeurs, pare-feu).</li>
       </ul>
       <div class="comp-row">
@@ -1449,8 +1467,8 @@ footer span { color: var(--cyan); }
       <div class="m-icon">🧭</div>
       <h4>Découverte des métiers de la DSI</h4>
       <ul>
-        <li><strong>Gestion applicative</strong> : maintien des logiciels métiers (finances, santé, RH, gestion des accès) et lien entre les services, la DSI et les éditeurs.</li>
-        <li><strong>Gestion administrative et financière</strong> : budget, contrats et marchés publics d'une DSI.</li>
+        <li><strong>Gestion applicative</strong> : logiciels métiers et lien avec les éditeurs.</li>
+        
         <li>Tenue d'un <strong>journal de bord quotidien</strong> et rédaction du rapport de stage.</li>
       </ul>
       <div class="comp-row">
@@ -1463,14 +1481,12 @@ footer span { color: var(--cyan); }
   <div class="stage-bilan">
     <div class="bilan-card fade-in">
       <h4>🤝 Compétences transversales</h4>
-      <p><strong>Autonomie</strong> : déplacements seul ou en binôme sur les différents sites de la ville, jusqu'à réaliser des déploiements complets sans encadrement.</p>
-      <p><strong>Communication</strong> : expliquer une solution technique à des agents peu familiers avec l'informatique, avec patience et pédagogie.</p>
-      <p><strong>Organisation</strong> : enchaîner plusieurs interventions dans la journée en respectant les priorités.</p>
+      <p><strong>Autonomie</strong> : interventions seul sur les sites de la ville, jusqu'à des déploiements complets.</p>
+      <p><strong>Communication</strong> : expliquer une solution à des agents peu à l'aise avec l'informatique.</p>
     </div>
     <div class="bilan-card fade-in">
       <h4>📌 Ce que j'en retiens</h4>
-      <p>Ce stage a confirmé mon choix de l'option SISR. J'ai appris à <strong>toujours vérifier le plus simple avant le plus complexe</strong>, à documenter chaque intervention et à solliciter l'aide de l'équipe ou d'un prestataire quand un problème dépasse mon périmètre.</p>
-      <p>Il m'a aussi montré qu'une DSI repose autant sur l'organisation, le budget et la relation aux utilisateurs que sur la technique.</p>
+      <p>Ce stage a confirmé mon choix de SISR. J'ai appris à <strong>vérifier le plus simple avant le plus complexe</strong>, à documenter chaque intervention et à demander de l'aide quand un problème me dépasse.</p>
     </div>
   </div>
 </section>
@@ -1483,13 +1499,45 @@ footer span { color: var(--cyan); }
   <h2 class="page-title">Mes <span>Travaux Pratiques</span></h2>
   <p class="page-sub">Mes projets personnels et les tutoriels réalisés en cours de BTS SIO SISR. Chaque carte indique les compétences du bloc 1 qu'elle mobilise.</p>
 
+  <figure class="lab-figure fade-in">
+    <div class="lab-head">
+      <span class="lab-tag">SCHÉMA · PROJET PERSONNEL</span>
+      <h3>Mon lab à la maison : Active Directory protégé par pfSense</h3>
+      <p>Tout tourne en machines virtuelles sous VMware Workstation. pfSense sépare Internet (WAN) de mon réseau interne (LAN), où le serveur gère les comptes, les noms et les adresses IP.</p>
+    </div>
+    <svg viewBox="0 0 900 260" role="img" aria-label="Schéma : Internet relié au pare-feu pfSense, qui protège le réseau interne contenant le serveur SRV-DC01 et un poste client Windows">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d8bff"/></marker></defs>
+      <rect x="290" y="22" width="590" height="216" rx="14" fill="none" stroke="#1e6fff" stroke-dasharray="6 6" opacity=".55"/>
+      <text x="306" y="46" fill="#8898aa" font-size="13" font-family="JetBrains Mono, monospace">VMware Workstation</text>
+      <rect x="20" y="95" width="160" height="70" rx="10" fill="#0d1e38" stroke="#8898aa"/>
+      <text x="100" y="125" fill="#f0f4ff" font-size="16" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">Internet</text>
+      <text x="100" y="146" fill="#8898aa" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">réseau externe</text>
+      <line x1="180" y1="130" x2="318" y2="130" stroke="#3d8bff" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="249" y="120" fill="#3d8bff" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">WAN</text>
+      <rect x="320" y="85" width="170" height="90" rx="10" fill="#0d1e38" stroke="#f0a500" stroke-width="2"/>
+      <text x="405" y="120" fill="#f0f4ff" font-size="16" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">pfSense</text>
+      <text x="405" y="141" fill="#f0a500" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">pare-feu · filtrage</text>
+      <text x="405" y="159" fill="#8898aa" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">en cours</text>
+      <line x1="490" y1="130" x2="560" y2="130" stroke="#3d8bff" stroke-width="2"/>
+      <text x="525" y="120" fill="#3d8bff" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">LAN</text>
+      <line x1="560" y1="70" x2="560" y2="200" stroke="#3d8bff" stroke-width="2"/>
+      <line x1="560" y1="85" x2="598" y2="85" stroke="#3d8bff" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="560" y1="185" x2="598" y2="185" stroke="#3d8bff" stroke-width="2" marker-end="url(#ar)"/>
+      <rect x="600" y="50" width="270" height="72" rx="10" fill="#0d1e38" stroke="#00d4ff"/>
+      <text x="735" y="78" fill="#f0f4ff" font-size="14" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">SRV-DC01 · Windows Server 2025</text>
+      <text x="735" y="100" fill="#00d4ff" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">Active Directory · DNS · DHCP · GPO</text>
+      <rect x="600" y="150" width="270" height="72" rx="10" fill="#0d1e38" stroke="#2ee59d"/>
+      <text x="735" y="178" fill="#f0f4ff" font-size="15" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">Poste client Windows</text>
+      <text x="735" y="200" fill="#2ee59d" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">intégré au domaine · reçoit les GPO</text>
+    </svg>
+  </figure>
+
   <div class="projets-grid">
 
     <div class="projet-card fade-in">
       <div class="projet-num">PROJET PERSONNEL · LAB</div>
       <h3>Infrastructure Windows Server 2025</h3>
-      <div class="projet-title-full">Domaine Active Directory monté en autonomie, chez moi, sous VMware Workstation</div>
-      <p>Mise en place seul d'une infrastructure d'entreprise virtualisée : contrôleur de domaine Windows Server 2025 (SRV-DC01) avec Active Directory, DNS et DHCP, organisation en unités d'organisation, stratégies de groupe (GPO) et poste client Windows intégré au domaine.</p>
+      <p>Domaine Active Directory monté seul sous VMware : DNS, DHCP, unités d'organisation, GPO et poste client intégré au domaine.</p>
       <div class="projet-tags">
         <span class="projet-tag">Windows Server 2025</span>
         <span class="projet-tag">AD DS</span>
@@ -1507,8 +1555,7 @@ footer span { color: var(--cyan); }
     <div class="projet-card fade-in">
       <div class="projet-num">PROJET PERSONNEL · EN COURS</div>
       <h3>Pare-feu pfSense</h3>
-      <div class="projet-title-full">Sécurisation de mon réseau de test avec un pare-feu pfSense</div>
-      <p>Installation de pfSense sous VMware pour protéger mon infrastructure Windows Server : séparation entre le réseau externe (WAN) et le réseau interne (LAN). Prochaine étape : mise en place des règles de filtrage pour ne laisser passer que les flux nécessaires.</p>
+      <p>pfSense sépare Internet (WAN) de mon réseau interne (LAN). Prochaine étape : les règles de filtrage.</p>
       <div class="projet-tags">
         <span class="projet-tag">pfSense</span>
         <span class="projet-tag">Pare-feu</span>
@@ -1525,8 +1572,7 @@ footer span { color: var(--cyan); }
     <div class="projet-card fade-in">
       <div class="projet-num">TUTORIEL RÉSEAU · 01</div>
       <h3>Debian 12 – DHCP, DNS & Routeur</h3>
-      <div class="projet-title-full">Mise en œuvre d'une passerelle réseau sous Debian 12 : Services DHCP, DNS et Routage NAT</div>
-      <p>Configuration d'un serveur Debian 12 jouant le rôle de passerelle réseau : attribution automatique d'adresses IP via DHCP, résolution de noms avec BIND9, et routage NAT pour l'accès à Internet.</p>
+      <p>Une passerelle Debian 12 qui distribue les adresses IP, résout les noms (BIND9) et partage Internet par NAT.</p>
       <div class="projet-tags">
         <span class="projet-tag">Debian 12</span>
         <span class="projet-tag">isc-dhcp-server</span>
@@ -1543,8 +1589,7 @@ footer span { color: var(--cyan); }
     <div class="projet-card fade-in">
       <div class="projet-num">TUTORIEL RÉSEAU · 02</div>
       <h3>Cisco – Routage InterVLAN</h3>
-      <div class="projet-title-full">Configuration du routage inter-VLAN sur équipements Cisco IOS</div>
-      <p>Segmentation d'un réseau en VLANs et mise en place de la communication entre eux, via la méthode Router-on-a-Stick et la commutation de niveau 3 sur switch Cisco.</p>
+      <p>Segmenter un réseau en VLAN et les faire communiquer (Router-on-a-Stick et switch de niveau 3).</p>
       <div class="projet-tags">
         <span class="projet-tag">Cisco IOS</span>
         <span class="projet-tag">VLAN</span>
@@ -1561,8 +1606,7 @@ footer span { color: var(--cyan); }
     <div class="projet-card fade-in">
       <div class="projet-num">TUTORIEL RÉSEAU · 03</div>
       <h3>Wireshark – Analyse du Ping</h3>
-      <div class="projet-title-full">Analyse du trafic réseau avec Wireshark : Étude du protocole ICMP et de la commande Ping</div>
-      <p>Capture et analyse pas à pas de trames ICMP générées par la commande Ping, avec observation des champs protocoles (TTL, séquence, checksum) à chaque couche du modèle OSI.</p>
+      <p>Capturer un ping et lire chaque trame, couche par couche du modèle OSI.</p>
       <div class="projet-tags">
         <span class="projet-tag">Wireshark 4.x</span>
         <span class="projet-tag">ICMP</span>
@@ -1580,8 +1624,7 @@ footer span { color: var(--cyan); }
     <div class="projet-card fade-in">
       <div class="projet-num">TUTORIEL SYSTÈME · 04</div>
       <h3>Windows Server 2022 – Active Directory</h3>
-      <div class="projet-title-full">Déploiement d'un domaine Active Directory sous Windows Server 2022</div>
-      <p>Installation et configuration d'un contrôleur de domaine Active Directory : création d'unités d'organisation, gestion des utilisateurs et groupes, jonction de poste client et application de stratégies de groupe (GPO).</p>
+      <p>Contrôleur de domaine, utilisateurs, groupes, poste client joint au domaine et GPO.</p>
       <div class="projet-tags">
         <span class="projet-tag">Windows Server 2022</span>
         <span class="projet-tag">AD DS</span>
@@ -1599,8 +1642,7 @@ footer span { color: var(--cyan); }
     <div class="projet-card fade-in">
       <div class="projet-num">TUTORIEL SYSTÈME · 05</div>
       <h3>GLPI 10 – Gestion de parc</h3>
-      <div class="projet-title-full">Installation et prise en main de GLPI 10 : Gestion de parc informatique et Helpdesk</div>
-      <p>Déploiement de GLPI sur un serveur LAMP Debian 12 : inventaire des équipements, création de tickets d'incidents et gestion des utilisateurs dans un contexte ITIL.</p>
+      <p>GLPI sur un serveur Debian : inventaire du parc et tickets d'incident, selon ITIL.</p>
       <div class="projet-tags">
         <span class="projet-tag">GLPI 10</span>
         <span class="projet-tag">Apache2</span>
@@ -1618,8 +1660,7 @@ footer span { color: var(--cyan); }
     <div class="projet-card fade-in">
       <div class="projet-num">TUTORIEL VIRTUALISATION · 06</div>
       <h3>Docker sous WSL2</h3>
-      <div class="projet-title-full">Déploiement et gestion de conteneurs Docker sous WSL2</div>
-      <p>Mise en place de Docker Engine dans un environnement WSL2 sous Windows 11 : manipulation d'images, création de conteneurs, écriture d'un Dockerfile et orchestration multi-conteneurs avec Docker Compose.</p>
+      <p>Images, conteneurs, Dockerfile et Docker Compose sous Windows 11 avec WSL2.</p>
       <div class="projet-tags">
         <span class="projet-tag">Docker 27</span>
         <span class="projet-tag">WSL2</span>
@@ -1766,9 +1807,10 @@ footer span { color: var(--cyan); }
           <td class="c"></td><td class="c"></td><td class="c"><span class="tick">✓</span></td><td class="c"></td><td class="c"></td><td class="c"><span class="tick">✓</span></td>
         </tr>
       </tbody>
+    <tfoot><tr class="synth-total"><td colspan="3">Nombre de réalisations par compétence</td><td class="c">5</td><td class="c">4</td><td class="c">1</td><td class="c">0</td><td class="c">9</td><td class="c">7</td></tr></tfoot>
     </table>
   </div>
-  <p class="synth-note">Tableau mis à jour au fil de la formation : les projets et le stage de deuxième année y seront ajoutés.</p>
+  <p class="synth-note">Tableau mis à jour au fil de la formation. Prochains ajouts : le projet pfSense documenté en mode projet (compétence C4) et le stage de deuxième année.</p>
 </section>
 
 <!-- ══════════════════════════════════════════════════════════════ -->
@@ -1777,79 +1819,106 @@ footer span { color: var(--cyan); }
 <section id="veille">
   <div class="section-label">07 · Veille informationnelle</div>
   <h2 class="page-title">L'<span>IA</span> dans la cybersécurité</h2>
-  <p class="page-sub">Sujet de veille technologique – Mise à jour continue tout au long de la formation. Dernière mise à jour : novembre 2026.</p>
+  <p class="page-sub">Mise à jour continue pendant toute la formation. Dernière mise à jour : novembre 2026.</p>
 
   <div class="veille-hero fade-in">
     <div class="sub">VEILLE TECHNOLOGIQUE · IA & CYBERSÉCURITÉ</div>
-    <h2>L'Intelligence Artificielle au service de la sécurité informatique</h2>
+    <h2>L'IA, nouvelle arme des attaquants et nouvel outil des défenseurs</h2>
     <p style="margin-top:1rem;">
-      L'Intelligence Artificielle transforme la cybersécurité en permettant une détection plus rapide et plus précise des menaces, mais aussi en offrant aux attaquants de nouveaux outils d'offensive. Cette veille explore les deux faces de cette transformation : l'IA comme bouclier défensif et comme arme offensive, ainsi que les enjeux réglementaires qui en découlent. En 2026, le sujet a basculé vers deux questions concrètes : les <strong style="color:var(--white);">agents IA autonomes</strong> installés sur les postes de travail, et les IA capables de <strong style="color:var(--white);">trouver seules des failles</strong> dans les logiciels.
+      L'IA détecte les menaces plus vite, mais elle aide aussi les attaquants à trouver des failles et à tromper les utilisateurs. Je suis les deux côtés, avec un œil sur ce qui change pour un futur <strong style="color:var(--white);">analyste SOC</strong> : en 2026, ce sont les <strong style="color:var(--white);">agents IA sur les postes</strong> et les <strong style="color:var(--white);">IA qui trouvent seules des failles</strong>.
     </p>
   </div>
 
   <div class="veille-section">
     <h3>🔍 Les grandes thématiques</h3>
     <div class="veille-topics">
-      <div class="veille-topic fade-in">
-        <span class="tag">DÉFENSE</span>
-        <h4>Détection d'intrusions par Machine Learning</h4>
-        <p>Les outils de détection nouvelle génération (EDR, NDR) utilisent l'apprentissage automatique pour repérer des comportements anormaux sur le réseau ou les postes, là où les systèmes classiques ne reconnaissent que des signatures d'attaques déjà connues.</p>
-      </div>
-      <div class="veille-topic fade-in">
-        <span class="tag">OFFENSE</span>
-        <h4>Deepfakes & ingénierie sociale augmentée</h4>
-        <p>Les deepfakes audio et vidéo permettent des arnaques très réalistes, comme le faux appel ou la fausse visioconférence d'un dirigeant. En 2024, une entreprise de Hong Kong a perdu 25 millions de dollars lors d'une visioconférence entièrement falsifiée par IA.</p>
-      </div>
-      <div class="veille-topic fade-in">
-        <span class="tag">OFFENSE</span>
-        <h4>LLM détournés pour attaquer</h4>
-        <p>Des modèles sans garde-fous comme WormGPT ou FraudGPT, et le détournement d'IA grand public, aident des attaquants peu qualifiés à rédiger des emails de phishing personnalisés et du code malveillant.</p>
-      </div>
-      <div class="veille-topic fade-in">
-        <span class="tag">OFFENSE · NOUVEAU 2026</span>
-        <h4>Découverte automatisée de failles</h4>
-        <p>Des modèles comme Claude Mythos Preview (Anthropic) sont capables de trouver et d'exploiter seuls des vulnérabilités inconnues (zero-day). Utilisée en défense, cette capacité permet de corriger plus vite ; entre de mauvaises mains, elle rendrait des attaques complexes accessibles à tous.</p>
-      </div>
-      <div class="veille-topic fade-in">
-        <span class="tag">RISQUE · NOUVEAU 2026</span>
-        <h4>Agents IA autonomes sur les postes</h4>
-        <p>Les assistants qui agissent seuls sur un poste (lancer des commandes, envoyer des mails, modifier des fichiers) créent une nouvelle surface d'attaque, notamment par injection de prompt. L'ANSSI déconseille de les déployer en production.</p>
-      </div>
-      <div class="veille-topic fade-in">
-        <span class="tag">DÉFENSE</span>
-        <h4>SOC automatisés & réponse aux incidents</h4>
-        <p>Dans les SOC, l'IA aide à trier les alertes, à corréler les événements et à résumer un incident. La plupart des organisations gardent toutefois un humain dans la boucle avant toute action de remédiation.</p>
-      </div>
-      <div class="veille-topic fade-in">
-        <span class="tag">DÉFENSE</span>
-        <h4>Analyse comportementale des utilisateurs (UEBA)</h4>
-        <p>L'UEBA établit un profil de comportement habituel pour chaque utilisateur afin de détecter un compte compromis ou une menace interne, même lorsque les identifiants utilisés sont valides.</p>
-      </div>
-      <div class="veille-topic fade-in">
-        <span class="tag">RÉGLEMENTATION</span>
-        <h4>AI Act européen</h4>
-        <p>Le règlement européen classe les IA par niveau de risque. Les interdictions s'appliquent depuis février 2025 et les règles des grands modèles depuis août 2025 ; les obligations des IA « à haut risque » ont été reportées à décembre 2027 par l'Omnibus numérique.</p>
-      </div>
+      <div class="veille-topic fade-in"><span class="tag">DÉFENSE</span><h4>Détection et SOC augmentés par l'IA</h4><p>Les EDR et les SOC utilisent l'IA pour repérer les comportements anormaux et trier les alertes, avec un humain qui valide avant d'agir.</p></div>
+      <div class="veille-topic fade-in"><span class="tag">OFFENSE</span><h4>Phishing et deepfakes</h4><p>Emails de phishing sans fautes, fausses visioconférences : une entreprise de Hong Kong a perdu 25 millions de dollars en 2024.</p></div>
+      <div class="veille-topic fade-in"><span class="tag">OFFENSE · NOUVEAU 2026</span><h4>IA qui trouvent seules des failles</h4><p>Des modèles comme Claude Mythos Preview découvrent et exploitent des failles inconnues : il faut corriger plus vite.</p></div>
+      <div class="veille-topic fade-in"><span class="tag">RISQUE · NOUVEAU 2026</span><h4>Agents IA sur les postes</h4><p>Les assistants qui agissent seuls sur un poste ouvrent une nouvelle porte d'entrée. L'ANSSI déconseille de les déployer en production.</p></div>
+      <div class="veille-topic fade-in"><span class="tag">RÉGLEMENTATION</span><h4>AI Act européen</h4><p>Les IA sont classées par niveau de risque ; les obligations « haut risque » sont reportées à décembre 2027.</p></div>
     </div>
   </div>
 
   <div class="veille-section">
-    <h3>📰 Actualités, de la plus récente à la plus ancienne</h3>
-    <p class="veille-legend">Les articles encadrés en <b>or</b> sont les plus importants de ma veille : ceux qui changent concrètement la façon de sécuriser un système d'information.</p>
+    <h3>⭐ Les articles phares de ma veille</h3>
+    <p class="veille-legend">Sept articles choisis parce qu'ils changent concrètement la façon de sécuriser un système d'information, et le métier que je vise.</p>
     <div class="actu-list">
-
-      <div class="actu-year">2026</div>
       <div class="actu-item key fade-in">
         <div class="actu-date">19 nov. 2026</div>
         <div>
           <span class="key-badge">⭐ ESSENTIEL</span>
           <h4><a href="https://www.info.gouv.fr/actualite/cybersecurite-de-nouvelles-mesures-pour-proteger-le-quotidien-des-francais" target="_blank" rel="noopener">Plan gouvernemental de cybersécurité : une menace « grave et inédite »</a></h4>
-          <p>Le Premier ministre présente un plan de renforcement de la cybersécurité, aux côtés du directeur général de l'ANSSI. Les ministères devront consacrer au moins 5 % de leur budget numérique à la cybersécurité (10 % en 2030), et 200 millions d'euros sont prévus pour les technologies de cyberdéfense. L'IA y est décrite comme un accélérateur des attaques, même si aucune cyberattaque française de grande ampleur entièrement menée par IA n'a encore été documentée.</p>
-          <p class="actu-why">Pourquoi c'est important : la cybersécurité devient une priorité budgétaire de l'État, ce qui crée des besoins concrets en techniciens et administrateurs formés.</p>
+          <p>Les ministères devront consacrer au moins 5 % de leur budget numérique à la cybersécurité (10 % en 2030) et 200 M€ iront à la cyberdéfense. L'IA y est décrite comme un accélérateur des attaques.</p>
+          <p class="actu-why">Pourquoi c'est important : l'État fait de la cyber une priorité, avec de vrais besoins en techniciens formés.</p>
           <span class="actu-src">Source : info.gouv.fr (officiel) · voir aussi <a href="https://kulturegeek.fr/news-364398/cyberattaques-france-menace-niveau-grave-inedit-premier-ministre" target="_blank" rel="noopener" style="color:var(--blue2);">KultureGeek</a></span>
         </div>
       </div>
       <div class="actu-item fade-in">
+        <div class="actu-date">16 oct. 2026</div>
+        <div>
+          <h4><a href="https://www.lemagit.fr/actualites/366652455/Cyberhebdo-du-16-octobre-2026-une-semaine-violente-en-France-et-au-dela" target="_blank" rel="noopener">Allemagne : une mairie paralysée par une cyberattaque attribuée à l'IA</a></h4>
+          <p>À Tangerhütte, une faille zero-day ferme le service numérique de la commune pendant plusieurs semaines : premier cas connu en Allemagne.</p>
+          <p class="actu-why">Pourquoi c'est important : les collectivités, comme la mairie de mon stage, sont des cibles directes.</p>
+          <span class="actu-src">Source : LeMagIT</span>
+        </div>
+      </div>
+      <div class="actu-item key fade-in">
+        <div class="actu-date">13 oct. 2026</div>
+        <div>
+          <span class="key-badge">⭐ ESSENTIEL</span>
+          <h4><a href="https://www.itforbusiness.fr/assises-cybersecurite-anssi-solutions-miracles-108438" target="_blank" rel="noopener">Assises de la cybersécurité : l'ANSSI rejette les solutions miracles</a></h4>
+          <p>Pour le directeur de l'ANSSI, l'IA sert d'abord les attaquants, et les bonnes pratiques de base restent la meilleure protection.</p>
+          <p class="actu-why">Pourquoi c'est important : mises à jour, droits et sauvegardes passent avant les outils « magiques ».</p>
+          <span class="actu-src">Source : IT for Business</span>
+        </div>
+      </div>
+      <div class="actu-item key fade-in">
+        <div class="actu-date">13 avr. 2026</div>
+        <div>
+          <span class="key-badge">⭐ ESSENTIEL</span>
+          <h4><a href="https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-016" target="_blank" rel="noopener">CERT-FR : les risques des agents IA sur les postes de travail</a></h4>
+          <p>L'ANSSI recommande de ne pas déployer les assistants IA autonomes en production, de limiter leurs droits et d'exiger une validation humaine pour toute action sensible.</p>
+          <p class="actu-why">Pourquoi c'est important : gérer le parc et les droits, c'est exactement le travail d'un technicien SISR.</p>
+          <span class="actu-src">Source : CERT-FR / ANSSI (officiel)</span>
+        </div>
+      </div>
+      <div class="actu-item key fade-in">
+        <div class="actu-date">08 avr. 2026</div>
+        <div>
+          <span class="key-badge">⭐ ESSENTIEL</span>
+          <h4><a href="https://www.lemagit.fr/actualites/366641026/Entre-mythe-et-realite-limpact-de-Claude-Mythos-sur-la-cybersecurite" target="_blank" rel="noopener">Claude Mythos : une IA capable de trouver et d'exploiter seule des failles</a></h4>
+          <p>Ce modèle d'Anthropic trouve et exploite seul des failles inconnues, dont une vieille de 27 ans dans OpenBSD. Il est réservé à des partenaires pour corriger les logiciels critiques.</p>
+          <p class="actu-why">Pourquoi c'est important : le délai entre la découverte d'une faille et son exploitation se réduit fortement.</p>
+          <span class="actu-src">Source : LeMagIT · voir aussi la <a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener" style="color:var(--blue2);">page officielle d'Anthropic</a></span>
+        </div>
+      </div>
+      <div class="actu-item key fade-in">
+        <div class="actu-date">04 fév. 2026</div>
+        <div>
+          <span class="key-badge">⭐ ESSENTIEL</span>
+          <h4><a href="https://www.lemondeinformatique.fr/actualites/lire-l-anssi-livre-son-bilan-de-la-menace-ia-en-2025-99262.html" target="_blank" rel="noopener">L'ANSSI publie son bilan de la menace IA en 2025</a></h4>
+          <p>Phishing multilingue, code malveillant qui se modifie pour échapper aux antivirus, failles dans les agents IA : la synthèse officielle de la menace.</p>
+          <p class="actu-why">Pourquoi c'est important : c'est le document de référence français à citer devant un jury.</p>
+          <span class="actu-src">Source : Le Monde Informatique · <a href="https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-001.pdf" target="_blank" rel="noopener" style="color:var(--blue2);">rapport officiel CERTFR-2026-CTI-001 (PDF)</a></span>
+        </div>
+      </div>
+      <div class="actu-item key fade-in">
+        <div class="actu-date">18 juil. 2025</div>
+        <div>
+          <span class="key-badge">⭐ ESSENTIEL</span>
+          <h4><a href="https://cyber.gouv.fr/nous-connaitre/publications/etude-de-marche/etude-de-marche-ia/" target="_blank" rel="noopener">Étude ANSSI : l'IA au service des SOC français</a></h4>
+          <p>L'IA de détection est déjà mature dans les EDR ; l'IA générative commence à assister les analystes dans leurs enquêtes.</p>
+          <p class="actu-why">Pourquoi c'est important : elle montre ce que l'IA change vraiment dans le quotidien d'un SOC, le métier que je vise.</p>
+          <span class="actu-src">Source : ANSSI (officiel)</span>
+        </div>
+      </div>
+
+    </div>
+    <details class="actu-archive">
+      <summary>Voir les 10 autres articles suivis (2025 – 2026)</summary>
+      <div class="actu-list">
+        <div class="actu-item fade-in">
         <div class="actu-date">30 oct. 2026</div>
         <div>
           <h4><a href="https://cyber.gouv.fr/enjeux-technologiques/intelligence-artificielle/" target="_blank" rel="noopener">ANSSI : un guide pour sécuriser les systèmes d'IA agentique</a></h4>
@@ -1858,28 +1927,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : ANSSI (officiel)</span>
         </div>
       </div>
-      <div class="actu-item fade-in">
-        <div class="actu-date">16 oct. 2026</div>
-        <div>
-          <h4><a href="https://www.lemagit.fr/actualites/366652455/Cyberhebdo-du-16-octobre-2026-une-semaine-violente-en-France-et-au-dela" target="_blank" rel="noopener">Allemagne : une mairie paralysée par une cyberattaque attribuée à l'IA</a></h4>
-          <p>La commune de Tangerhütte voit son service numérique fermé après l'exploitation d'une faille zero-day dans un logiciel municipal. Les habitants doivent revenir aux démarches papier pendant plusieurs semaines. Aucune donnée réelle n'aurait été volée. C'est le premier cas connu d'une cyberattaque par IA contre une municipalité allemande.</p>
-          <p class="actu-why">Pourquoi c'est important : les collectivités, comme la mairie où j'ai fait mon stage, sont des cibles directes. Les mises à jour rapides et la continuité de service sont essentielles.</p>
-          <span class="actu-src">Source : LeMagIT</span>
-        </div>
-      </div>
-
-      <div class="actu-item key fade-in">
-        <div class="actu-date">13 oct. 2026</div>
-        <div>
-          <span class="key-badge">⭐ ESSENTIEL</span>
-          <h4><a href="https://www.itforbusiness.fr/assises-cybersecurite-anssi-solutions-miracles-108438" target="_blank" rel="noopener">Assises de la cybersécurité : l'ANSSI rejette les solutions miracles</a></h4>
-          <p>Aux Assises de Monaco, le directeur général de l'ANSSI, Vincent Strubel, présente l'IA d'abord comme un multiplicateur de force pour les attaquants. Il met en garde contre le marketing « IA » des éditeurs et rappelle que les bonnes pratiques de base restent la première protection.</p>
-          <p class="actu-why">Pourquoi c'est important : la position la plus récente de l'autorité française. L'hygiène informatique de base (mises à jour, droits, sauvegardes) passe avant les outils « magiques ».</p>
-          <span class="actu-src">Source : IT for Business</span>
-        </div>
-      </div>
-
-      <div class="actu-item key fade-in">
+        <div class="actu-item key fade-in">
         <div class="actu-date">24 juil. 2026</div>
         <div>
           <span class="key-badge">⭐ ESSENTIEL</span>
@@ -1889,8 +1937,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : Cabinet Adoue Avocat · voir aussi <a href="https://www.managementqualite.com/news/ai-act-les-obligations-ia-a-haut-risque-repoussees-a-decembre-2027/" target="_blank" rel="noopener" style="color:var(--blue2);">Management Qualité</a></span>
         </div>
       </div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">26 mai 2026</div>
         <div>
           <h4><a href="https://www.helpnetsecurity.com/2026/05/26/anthropic-project-glasswing-update/" target="_blank" rel="noopener">Project Glasswing : plus de 10 000 failles graves identifiées</a></h4>
@@ -1898,30 +1945,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : Help Net Security (en anglais)</span>
         </div>
       </div>
-
-      <div class="actu-item key fade-in">
-        <div class="actu-date">13 avr. 2026</div>
-        <div>
-          <span class="key-badge">⭐ ESSENTIEL</span>
-          <h4><a href="https://cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-016" target="_blank" rel="noopener">CERT-FR : les risques des agents IA sur les postes de travail</a></h4>
-          <p>Dans le bulletin CERTFR-2026-ACT-016, l'ANSSI recommande de ne pas déployer en production les assistants IA autonomes sur les postes. Elle demande de les tester uniquement dans des environnements isolés, d'interdire les outils non validés par la DSI (Shadow IT), de limiter leurs droits et d'exiger une validation humaine pour toute action sensible.</p>
-          <p class="actu-why">Pourquoi c'est important : c'est directement mon futur métier. Gestion du parc, moindre privilège et contrôle des logiciels installés sont des missions d'un technicien SISR.</p>
-          <span class="actu-src">Source : CERT-FR / ANSSI (officiel)</span>
-        </div>
-      </div>
-
-      <div class="actu-item key fade-in">
-        <div class="actu-date">08 avr. 2026</div>
-        <div>
-          <span class="key-badge">⭐ ESSENTIEL</span>
-          <h4><a href="https://www.lemagit.fr/actualites/366641026/Entre-mythe-et-realite-limpact-de-Claude-Mythos-sur-la-cybersecurite" target="_blank" rel="noopener">Claude Mythos : une IA capable de trouver et d'exploiter seule des failles</a></h4>
-          <p>Anthropic présente Claude Mythos Preview, un modèle qui découvre des failles zero-day dans des systèmes d'exploitation et des navigateurs, dont une faille vieille de 27 ans dans OpenBSD. Jugé trop dangereux pour une diffusion publique, il est réservé à des partenaires de Project Glasswing pour corriger les logiciels critiques. LeMagIT souligne que les entreprises devront corriger leurs failles beaucoup plus vite, tout en notant que ces résultats reposent surtout sur les déclarations d'Anthropic.</p>
-          <p class="actu-why">Pourquoi c'est important : le délai entre la découverte d'une faille et son exploitation se réduit fortement. La gestion des mises à jour devient encore plus critique.</p>
-          <span class="actu-src">Source : LeMagIT · voir aussi la <a href="https://www.anthropic.com/glasswing" target="_blank" rel="noopener" style="color:var(--blue2);">page officielle d'Anthropic</a></span>
-        </div>
-      </div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">11 mars 2026</div>
         <div>
           <h4><a href="https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-002" target="_blank" rel="noopener">ANSSI : Panorama de la cybermenace 2025</a></h4>
@@ -1929,19 +1953,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : CERT-FR / ANSSI (officiel)</span>
         </div>
       </div>
-
-      <div class="actu-item key fade-in">
-        <div class="actu-date">04 fév. 2026</div>
-        <div>
-          <span class="key-badge">⭐ ESSENTIEL</span>
-          <h4><a href="https://www.lemondeinformatique.fr/actualites/lire-l-anssi-livre-son-bilan-de-la-menace-ia-en-2025-99262.html" target="_blank" rel="noopener">L'ANSSI publie son bilan de la menace IA en 2025</a></h4>
-          <p>Synthèse de 12 pages de l'ANSSI sur l'usage offensif de l'IA générative : emails de phishing multilingues, code malveillant qui se modifie pour échapper aux antivirus, et exploitation de failles dans les agents IA connectés via le protocole MCP.</p>
-          <p class="actu-why">Pourquoi c'est important : le document de référence français sur la menace IA, très utile pour argumenter devant un jury.</p>
-          <span class="actu-src">Source : Le Monde Informatique · <a href="https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-001.pdf" target="_blank" rel="noopener" style="color:var(--blue2);">rapport officiel CERTFR-2026-CTI-001 (PDF)</a></span>
-        </div>
-      </div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">04 fév. 2026</div>
         <div>
           <h4><a href="https://www.itforbusiness.fr/la-cybersecurite-a-ere-de-ia-en-2026-enfin-des-chiffres-interessants-rapport-darktrace-100081" target="_blank" rel="noopener">Darktrace : l'état de la cybersécurité IA en 2026</a></h4>
@@ -1949,8 +1961,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : IT for Business</span>
         </div>
       </div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">23 jan. 2026</div>
         <div>
           <h4><a href="https://www.lemondeinformatique.fr/actualites/lire-barometre-cesin-2025-des-attaques-plus-virulentes-mais-mieux-maitrisees-99136.html" target="_blank" rel="noopener">Baromètre CESIN 2025 : des cyberattaques plus virulentes mais mieux maîtrisées</a></h4>
@@ -1958,10 +1969,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : Le Monde Informatique</span>
         </div>
       </div>
-
-      <div class="actu-year">2025</div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">22 oct. 2025</div>
         <div>
           <h4><a href="https://www.silicon.fr/cybersecurite-1371/tribune-expert-deepfakes-la-prochaine-faille-humaine-des-entreprises-224004" target="_blank" rel="noopener">Deepfakes : la prochaine faille humaine des entreprises</a></h4>
@@ -1969,8 +1977,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : Silicon.fr</span>
         </div>
       </div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">02 août 2025</div>
         <div>
           <h4><a href="https://digital-strategy.ec.europa.eu/fr/policies/regulatory-framework-ai" target="_blank" rel="noopener">AI Act : obligations pour les IA à usage général</a></h4>
@@ -1978,19 +1985,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : Commission européenne (officiel)</span>
         </div>
       </div>
-
-      <div class="actu-item key fade-in">
-        <div class="actu-date">18 juil. 2025</div>
-        <div>
-          <span class="key-badge">⭐ ESSENTIEL</span>
-          <h4><a href="https://cyber.gouv.fr/nous-connaitre/publications/etude-de-marche/etude-de-marche-ia/" target="_blank" rel="noopener">Étude ANSSI : l'IA au service des SOC français</a></h4>
-          <p>L'ANSSI distingue l'IA prédictive (machine learning de détection, déjà mature dans les EDR) et l'IA générative (assistant d'enquête, plus récente). 48 entreprises consultées et des recommandations pour éviter les erreurs de l'IA et sécuriser les déploiements.</p>
-          <p class="actu-why">Pourquoi c'est important : elle montre où l'IA défensive fonctionne déjà vraiment, au-delà des promesses commerciales.</p>
-          <span class="actu-src">Source : ANSSI (officiel)</span>
-        </div>
-      </div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">10 fév. 2025</div>
         <div>
           <h4><a href="https://www.usine-digitale.fr/article/cybersecurite-l-anssi-fournit-plusieurs-recommandations-pour-securiser-les-systemes-d-ia.N2227231" target="_blank" rel="noopener">Sommet pour l'action sur l'IA : l'ANSSI publie ses recommandations</a></h4>
@@ -1998,8 +1993,7 @@ footer span { color: var(--cyan); }
           <span class="actu-src">Source : L'Usine Digitale</span>
         </div>
       </div>
-
-      <div class="actu-item fade-in">
+        <div class="actu-item fade-in">
         <div class="actu-date">02 fév. 2025</div>
         <div>
           <h4><a href="https://www.cnil.fr/fr/entree-en-vigueur-du-reglement-europeen-sur-lia-les-premieres-questions-reponses-de-la-cnil" target="_blank" rel="noopener">AI Act : interdiction des IA à risque inacceptable</a></h4>
@@ -2008,70 +2002,20 @@ footer span { color: var(--cyan); }
         </div>
       </div>
 
-    </div>
+      </div>
+    </details>
   </div>
 
   <div class="veille-section">
-    <h3>💡 Ce que je retiens de ma veille</h3>
+    <h3>💡 Ce que je retiens</h3>
     <div class="veille-take fade-in">
       <ul>
-        <li><strong>L'IA accélère surtout les attaquants</strong> : phishing plus crédible, failles trouvées plus vite. Le temps pour appliquer un correctif se réduit.</li>
-        <li><strong>Les bases restent le premier rempart</strong> : mises à jour, moindre privilège, sauvegardes, maîtrise du parc. C'est le cœur du métier de technicien SISR.</li>
-        <li><strong>Les agents IA sont un nouveau risque sur les postes</strong> : comme tout logiciel, ils doivent être validés par la DSI avant d'être installés.</li>
-        <li><strong>L'IA défensive est utile avec un humain dans la boucle</strong>, notamment pour trier les alertes dans un SOC.</li>
+        <li><strong>L'IA accélère surtout les attaquants</strong> : le temps pour appliquer un correctif se réduit.</li>
+        <li><strong>Les bases restent le premier rempart</strong> : mises à jour, moindre privilège, sauvegardes, maîtrise du parc. C'est le cœur du métier SISR.</li>
+        <li><strong>Dans un SOC, l'IA aide mais ne décide pas</strong> : un humain valide toujours avant d'agir. C'est là que je veux travailler.</li>
       </ul>
     </div>
-  </div>
-
-  <div class="veille-section">
-    <h3>📚 Sources & Références</h3>
-    <div class="sources-grid">
-      <div class="source-card fade-in">
-        <div class="source-name">ANSSI / CERT-FR</div>
-        <div class="source-type">OFFICIEL · FRANÇAIS</div>
-        <p>Agence nationale de la sécurité des systèmes d'information et son centre d'alerte. Bulletins, rapports et recommandations officiels.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">CNIL</div>
-        <div class="source-type">OFFICIEL · FRANÇAIS</div>
-        <p>Autorité française de protection des données, impliquée dans l'application du RGPD et de l'AI Act.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">Commission européenne</div>
-        <div class="source-type">OFFICIEL · EUROPÉEN</div>
-        <p>Textes et calendrier officiels de l'AI Act.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">LeMagIT</div>
-        <div class="source-type">MÉDIA FR</div>
-        <p>Actualité IT et cybersécurité, avec des analyses détaillées des menaces et des nouvelles technologies IA.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">Le Monde Informatique</div>
-        <div class="source-type">MÉDIA FR</div>
-        <p>Actualités IT et cybersécurité, analyses des cyberattaques et des tendances du secteur.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">IT for Business</div>
-        <div class="source-type">MÉDIA FR</div>
-        <p>Média des DSI : études, événements (Assises de la cybersécurité) et décryptages.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">Silicon.fr</div>
-        <div class="source-type">MÉDIA FR</div>
-        <p>Média spécialisé IT : actualités cybersécurité et tribunes d'experts.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">L'Usine Digitale</div>
-        <div class="source-type">MÉDIA FR</div>
-        <p>Transformation numérique des entreprises et cybersécurité.</p>
-      </div>
-      <div class="source-card fade-in">
-        <div class="source-name">Help Net Security</div>
-        <div class="source-type">MÉDIA INTERNATIONAL · EN</div>
-        <p>Média de référence en sécurité informatique, utile pour suivre l'actualité mondiale en anglais.</p>
-      </div>
-    </div>
+    <p class="veille-sources"><strong>Mes sources :</strong> ANSSI et CERT-FR, CNIL, Commission européenne, LeMagIT, Le Monde Informatique, IT for Business, Silicon.fr, L'Usine Digitale, Help Net Security.</p>
   </div>
 </section>
 
@@ -2081,27 +2025,27 @@ footer span { color: var(--cyan); }
 <section id="cv">
   <div class="section-label">08 · CV, lettre & rapport</div>
   <h2 class="page-title">Mes <span>documents</span></h2>
-  <p class="page-sub">Mes documents à jour : CV, lettre de motivation pour mon stage de deuxième année, et rapport de mon stage de première année.</p>
+  <p class="page-sub">CV, lettre de motivation et rapport de stage, à jour.</p>
 
   <div class="cv-grid">
     <div class="cv-card fade-in">
       <div class="cv-icon">📄</div>
       <h3>Curriculum Vitae</h3>
-      <p>Mon parcours orienté cybersécurité, mon expérience à la DSI de Saint-Ouen-sur-Seine, mes compétences systèmes et réseaux, et mes projets personnels.</p>
+      <p>Parcours, stage en DSI, compétences et projets.</p>
       <a href="CV_Ilyass_BEN_EL_MEKKI.pdf" target="_blank" class="btn btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">Télécharger le CV</a>
     </div>
 
     <div class="cv-card fade-in">
       <div class="cv-icon">✉️</div>
       <h3>Lettre de Motivation</h3>
-      <p>Candidature à un stage de cinq semaines en cybersécurité et sécurité des infrastructures réseau, du 22 février au 26 mars 2027.</p>
+      <p>Stage en cybersécurité du 22 février au 26 mars 2027.</p>
       <a href="Lettre_de_motivation_Ilyass_BEN_EL_MEKKI.pdf" target="_blank" class="btn btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">Télécharger la lettre</a>
     </div>
 
     <div class="cv-card fade-in">
       <div class="cv-icon">📘</div>
       <h3>Rapport de stage</h3>
-      <p>Mon stage de première année à la DSI de la mairie de Saint-Ouen-sur-Seine, du 26 mai au 3 juillet 2026.</p>
+      <p>DSI de la mairie de Saint-Ouen, mai – juillet 2026.</p>
       <a href="Rapport_de_stage_Ilyass_BEN_EL_MEKKI.pdf" target="_blank" class="btn btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">Lire le rapport</a>
     </div>
 
@@ -2134,7 +2078,7 @@ footer span { color: var(--cyan); }
   <div class="contact-grid">
     <div class="contact-info fade-in">
       <h3>Restons en contact</h3>
-      <p>Étudiant en BTS SIO SISR, je suis toujours ouvert aux échanges sur les sujets liés aux réseaux, à la cybersécurité et à l'administration systèmes.</p>
+      <p>Je recherche un stage du 22 février au 26 mars 2027 et une alternance en cybersécurité pour septembre 2027.</p>
       <div class="contact-items">
         <a href="mailto:ilyass.benelmekki07@gmail.com" class="contact-item">
           <div class="icon">📧</div>
@@ -2195,6 +2139,10 @@ footer span { color: var(--cyan); }
 <footer>
   <p>© 2025 – 2027 · <span>Ilyass BEN EL MEKKI</span> · BTS SIO Option SISR · Lycée Paul Lapie, Courbevoie</p>
   <p style="margin-top:0.4rem;font-size:0.7rem;">Portfolio E5 · Professeurs : M. Tarif et M. RHAZZA</p>
+  <details class="legal">
+    <summary>Mentions légales</summary>
+    <p>Éditeur : Ilyass BEN EL MEKKI, étudiant, Saint-Ouen-sur-Seine (ilyass.benelmekki07@gmail.com). Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, États-Unis. Portfolio scolaire sans but commercial : aucun cookie, aucune donnée personnelle collectée. Les articles cités restent la propriété de leurs éditeurs.</p>
+  </details>
 </footer>
 
 <!-- ── SCRIPTS ────────────────────────────────────────────────── -->
