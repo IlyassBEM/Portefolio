@@ -1157,6 +1157,40 @@ footer span { color: var(--cyan); }
 footer .legal { margin-top: 0.8rem; font-size: 0.72rem; }
 footer .legal summary { cursor: pointer; color: var(--blue2); }
 footer .legal p { max-width: 720px; margin: 0.6rem auto 0; line-height: 1.6; }
+
+/* --- Schéma du lab interactif (déc. 2026) --- */
+.lab-net { position: relative; }
+.lab-hint { font-family: var(--font-c); font-size: 0.72rem; color: var(--grey); margin: 0 0 0.6rem; }
+.lab-net .cable { fill: none; stroke: #1e6fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .55; transition: opacity .25s, stroke .25s; }
+.lab-net .cable-flow { fill: none; stroke: #00d4ff; stroke-width: 2; stroke-dasharray: 3 13; stroke-linecap: round; stroke-linejoin: round; opacity: .45; animation: labFlow 1.1s linear infinite; transition: opacity .25s; }
+.lab-net .packet { fill: #00d4ff; filter: drop-shadow(0 0 4px #00d4ff); opacity: .8; transition: opacity .25s; }
+.lab-net .junction { fill: #00d4ff; }
+.lab-net .cable-label { fill: #3d8bff; font-size: 12px; font-family: var(--font-c); }
+.lab-net .n-title { fill: var(--white); font-size: 15px; font-weight: 600; font-family: var(--font-b); }
+.lab-net .n-sub { font-size: 12px; font-family: var(--font-b); }
+.lab-net .n-ip { fill: var(--grey); font-size: 11px; font-family: var(--font-c); }
+.lab-net .node { cursor: pointer; outline: none; }
+.lab-net .node rect { transition: filter .25s, stroke-width .25s; }
+.lab-net .node:hover rect, .lab-net .node:focus-visible rect, .lab-net .node.on rect { stroke-width: 3; filter: drop-shadow(0 0 10px rgba(0,212,255,.45)); }
+.lab-net .node:focus-visible rect { stroke: #fff; }
+.lab-net.hot .cable, .lab-net.hot .cable-flow, .lab-net.hot .packet { opacity: .12; }
+.lab-net.hot .cable.lit { stroke: #00d4ff; opacity: 1; filter: drop-shadow(0 0 6px rgba(0,212,255,.8)); }
+.lab-net.hot .cable-flow.lit { stroke: #ffffff; opacity: 1; animation-duration: .45s; }
+.lab-net.hot .packet.lit { opacity: 1; fill: #ffffff; }
+@keyframes labFlow { to { stroke-dashoffset: -16; } }
+.lab-tip { position: absolute; z-index: 5; width: 300px; background: rgba(5,13,26,.96); border: 1px solid var(--cyan); border-radius: var(--radius); box-shadow: var(--glow); padding: 0.85rem 1rem; pointer-events: none; animation: labTipIn .18s ease-out; }
+.lab-tip h4 { font-family: var(--font-h); font-size: 0.95rem; color: var(--white); margin: 0 0 0.5rem; }
+.lab-tip h4 small { display: block; font-family: var(--font-c); font-size: 0.66rem; color: var(--gold); font-weight: 400; margin-top: 2px; }
+.lab-tip dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.8rem; margin: 0; }
+.lab-tip dt { font-size: 0.72rem; color: var(--grey); }
+.lab-tip dd { margin: 0; font-family: var(--font-c); font-size: 0.72rem; color: var(--cyan); }
+.lab-tip.docked { position: static; width: auto; margin-top: 0.8rem; pointer-events: auto; }
+@keyframes labTipIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lab-net .cable-flow { animation: none; }
+  .lab-net .packet { display: none; }
+  .lab-tip { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -1524,31 +1558,53 @@ footer .legal p { max-width: 720px; margin: 0.6rem auto 0; line-height: 1.6; }
         <span class="comp-badge" title="Organiser son développement professionnel">C6 · Développement pro</span>
       </div>
     </div>
-    <svg viewBox="0 0 900 260" role="img" aria-label="Schéma : Internet relié au pare-feu pfSense, qui protège le réseau interne contenant le serveur SRV-DC01 et un poste client Windows">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d8bff"/></marker></defs>
+    <div class="lab-net" id="labNet">
+    <p class="lab-hint">Survole ou touche un équipement pour voir sa configuration IP.</p>
+    <svg viewBox="0 0 900 260" aria-label="Schéma interactif : Internet relié au pare-feu pfSense, qui protège le réseau interne contenant le serveur SRV-DC01 et le poste client PC-CLIENT01">
       <rect x="290" y="22" width="590" height="216" rx="14" fill="none" stroke="#1e6fff" stroke-dasharray="6 6" opacity=".55"/>
       <text x="306" y="46" fill="#8898aa" font-size="13" font-family="JetBrains Mono, monospace">VMware Workstation</text>
-      <rect x="20" y="95" width="160" height="70" rx="10" fill="#0d1e38" stroke="#8898aa"/>
-      <text x="100" y="125" fill="#f0f4ff" font-size="16" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">Internet</text>
-      <text x="100" y="146" fill="#8898aa" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">réseau externe</text>
-      <line x1="180" y1="130" x2="318" y2="130" stroke="#3d8bff" stroke-width="2" marker-end="url(#ar)"/>
-      <text x="249" y="120" fill="#3d8bff" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">WAN</text>
-      <rect x="320" y="85" width="170" height="90" rx="10" fill="#0d1e38" stroke="#f0a500" stroke-width="2"/>
-      <text x="405" y="120" fill="#f0f4ff" font-size="16" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">pfSense</text>
-      <text x="405" y="141" fill="#f0a500" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">pare-feu · filtrage</text>
-      <text x="405" y="159" fill="#8898aa" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">proxy Squid</text>
-      <line x1="490" y1="130" x2="560" y2="130" stroke="#3d8bff" stroke-width="2"/>
-      <text x="525" y="120" fill="#3d8bff" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">LAN</text>
-      <line x1="560" y1="70" x2="560" y2="200" stroke="#3d8bff" stroke-width="2"/>
-      <line x1="560" y1="85" x2="598" y2="85" stroke="#3d8bff" stroke-width="2" marker-end="url(#ar)"/>
-      <line x1="560" y1="185" x2="598" y2="185" stroke="#3d8bff" stroke-width="2" marker-end="url(#ar)"/>
-      <rect x="600" y="50" width="270" height="72" rx="10" fill="#0d1e38" stroke="#00d4ff"/>
-      <text x="735" y="78" fill="#f0f4ff" font-size="14" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">SRV-DC01 · Windows Server 2025</text>
-      <text x="735" y="100" fill="#00d4ff" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">Active Directory · DNS · DHCP · GPO</text>
-      <rect x="600" y="150" width="270" height="72" rx="10" fill="#0d1e38" stroke="#2ee59d"/>
-      <text x="735" y="178" fill="#f0f4ff" font-size="15" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif">Poste client Windows</text>
-      <text x="735" y="200" fill="#2ee59d" font-size="12" text-anchor="middle" font-family="Inter, sans-serif">intégré au domaine · reçoit les GPO</text>
+
+      <!-- câbles -->
+      <path id="cWan" class="cable" data-c="wan" d="M180 130 H320"/>
+      <path id="cSrv" class="cable" data-c="srv" d="M490 130 H560 V86 H600"/>
+      <path id="cCli" class="cable" data-c="cli" d="M490 130 H560 V186 H600"/>
+      <path class="cable-flow" data-c="wan" d="M180 130 H320"/>
+      <path class="cable-flow" data-c="srv" d="M490 130 H560 V86 H600"/>
+      <path class="cable-flow" data-c="cli" d="M490 130 H560 V186 H600"/>
+      <circle class="packet" data-c="wan" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#cWan"/></animateMotion></circle>
+      <circle class="packet" data-c="srv" r="4"><animateMotion dur="2s" begin="0.4s" repeatCount="indefinite"><mpath href="#cSrv"/></animateMotion></circle>
+      <circle class="packet" data-c="cli" r="4"><animateMotion dur="2s" begin="1.1s" repeatCount="indefinite"><mpath href="#cCli"/></animateMotion></circle>
+      <text x="250" y="120" class="cable-label" text-anchor="middle">WAN</text>
+      <text x="525" y="120" class="cable-label" text-anchor="middle">LAN</text>
+      <circle class="junction" cx="560" cy="130" r="4"/>
+
+      <!-- équipements -->
+      <g class="node" data-node="internet" data-c="wan" tabindex="0" role="button" aria-label="Internet : afficher la configuration">
+        <rect x="20" y="95" width="160" height="70" rx="10" fill="#0d1e38" stroke="#8898aa"/>
+        <text x="100" y="125" class="n-title" text-anchor="middle">Internet</text>
+        <text x="100" y="146" class="n-sub" fill="#8898aa" text-anchor="middle">NAT VMware</text>
+      </g>
+      <g class="node" data-node="pfsense" data-c="wan srv cli" tabindex="0" role="button" aria-label="pfSense : afficher la configuration">
+        <rect x="320" y="85" width="170" height="90" rx="10" fill="#0d1e38" stroke="#f0a500" stroke-width="2"/>
+        <text x="405" y="118" class="n-title" text-anchor="middle">pfSense</text>
+        <text x="405" y="139" class="n-sub" fill="#f0a500" text-anchor="middle">pare-feu · DHCP · Squid</text>
+        <text x="405" y="160" class="n-ip" text-anchor="middle">192.168.1.1</text>
+      </g>
+      <g class="node" data-node="srv" data-c="srv" tabindex="0" role="button" aria-label="SRV-DC01 : afficher la configuration">
+        <rect x="600" y="50" width="270" height="72" rx="10" fill="#0d1e38" stroke="#00d4ff"/>
+        <text x="735" y="76" class="n-title" font-size="14" text-anchor="middle">SRV-DC01 · Windows Server 2025</text>
+        <text x="735" y="96" class="n-sub" fill="#00d4ff" text-anchor="middle">Active Directory · DNS · GPO</text>
+        <text x="735" y="113" class="n-ip" text-anchor="middle">192.168.1.10 · IP fixe</text>
+      </g>
+      <g class="node" data-node="cli" data-c="cli" tabindex="0" role="button" aria-label="PC-CLIENT01 : afficher la configuration">
+        <rect x="600" y="150" width="270" height="72" rx="10" fill="#0d1e38" stroke="#2ee59d"/>
+        <text x="735" y="176" class="n-title" text-anchor="middle">PC-CLIENT01 · Windows</text>
+        <text x="735" y="196" class="n-sub" fill="#2ee59d" text-anchor="middle">membre du domaine lab.local</text>
+        <text x="735" y="213" class="n-ip" text-anchor="middle">192.168.1.100 · DHCP</text>
+      </g>
     </svg>
+    <div class="lab-tip" id="labTip" role="status" aria-live="polite" hidden></div>
+    </div>
   </figure>
 
   <div class="projets-grid">
@@ -2258,6 +2314,77 @@ document.getElementById('contactForm').addEventListener('submit', e => {
     + '?subject=' + encodeURIComponent(subject)
     + '&body=' + encodeURIComponent(body);
 });
+</script>
+<script>
+/* Schéma du lab interactif : mini-configuration au survol, au clavier ou au toucher */
+(function () {
+  var net = document.getElementById('labNet');
+  if (!net) return;
+  var tip = document.getElementById('labTip');
+  var svg = net.querySelector('svg');
+  var DATA = {
+    internet: { t: 'Internet (WAN)', s: 'VMware · VMnet8 en NAT', r: [
+      ['Réseau', '192.168.41.0/24'], ['Adresse donnée', 'par le DHCP de VMware'], ['Côté pfSense', 'em0 = 192.168.41.132'] ] },
+    pfsense: { t: 'pfSense 2.7.2', s: 'pare-feu · routeur · DHCP · proxy', r: [
+      ['WAN (em0)', '192.168.41.132/24 · DHCP'], ['LAN (em1)', '192.168.1.1/24'], ['DHCP LAN', '192.168.1.100 → .199'],
+      ['DNS', '1.1.1.1 · 8.8.8.8'], ['Proxy Squid', 'port 3128'] ] },
+    srv: { t: 'SRV-DC01', s: 'Windows Server 2025 · contrôleur de domaine', r: [
+      ['Adresse IP', '192.168.1.10 (fixe)'], ['Masque', '255.255.255.0 (/24)'], ['Passerelle', '192.168.1.1'],
+      ['DNS', '192.168.1.1'], ['Domaine', 'lab.local (LAB)'], ['Rôles', 'AD DS · DNS · GPO'] ] },
+    cli: { t: 'PC-CLIENT01', s: 'poste client Windows', r: [
+      ['Adresse IP', '192.168.1.100 (DHCP)'], ['Masque', '255.255.255.0 (/24)'], ['Passerelle', '192.168.1.1'],
+      ['Proxy', '192.168.1.1:3128'], ['Domaine', 'membre de lab.local'], ['Compte test', 'lab\\jduppont'] ] }
+  };
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) svg.pauseAnimations();
+  var nodes = net.querySelectorAll('.node'), current = null, pinned = false;
+  function esc(x) { return String(x).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function show(g) {
+    var d = DATA[g.getAttribute('data-node')]; if (!d) return;
+    current = g;
+    nodes.forEach(function (n) { n.classList.toggle('on', n === g); });
+    var cs = g.getAttribute('data-c').split(' ');
+    net.classList.add('hot');
+    net.querySelectorAll('[data-c]').forEach(function (el) {
+      if (el.classList.contains('node')) return;
+      el.classList.toggle('lit', cs.indexOf(el.getAttribute('data-c')) > -1);
+    });
+    tip.innerHTML = '<h4>' + esc(d.t) + '<small>' + esc(d.s) + '</small></h4><dl>' +
+      d.r.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
+    tip.hidden = false;
+    var W = net.clientWidth;
+    if (W < 620) { tip.classList.add('docked'); tip.style.left = tip.style.top = ''; return; }
+    tip.classList.remove('docked');
+    var nb = g.getBoundingClientRect(), wb = net.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = nb.left - wb.left + nb.width / 2 - tw / 2;
+    var y = nb.bottom - wb.top + 10;
+    if (wb.top + y + th > window.innerHeight - 8) y = nb.top - wb.top - th - 10;
+    x = Math.max(0, Math.min(W - tw, x));
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hide() {
+    if (pinned) return;
+    current = null; tip.hidden = true; net.classList.remove('hot');
+    nodes.forEach(function (n) { n.classList.remove('on'); });
+    net.querySelectorAll('.lit').forEach(function (el) { el.classList.remove('lit'); });
+  }
+  nodes.forEach(function (g) {
+    g.addEventListener('mouseenter', function () { if (!pinned) show(g); });
+    g.addEventListener('mouseleave', hide);
+    g.addEventListener('focus', function () { show(g); });
+    g.addEventListener('blur', function () { pinned = false; hide(); });
+    g.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (pinned && current === g) { pinned = false; hide(); return; }
+      pinned = false; show(g); pinned = true;
+    });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.click(); }
+      if (e.key === 'Escape') { pinned = false; g.blur(); hide(); }
+    });
+  });
+  document.addEventListener('click', function () { if (pinned) { pinned = false; hide(); } });
+  window.addEventListener('resize', function () { if (current) show(current); });
+})();
 </script>
 </body>
 </html>
