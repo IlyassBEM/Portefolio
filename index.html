@@ -1191,6 +1191,38 @@ footer .legal p { max-width: 720px; margin: 0.6rem auto 0; line-height: 1.6; }
   .lab-net .packet { display: none; }
   .lab-tip { animation: none; }
 }
+
+/* ── Document officiel E5 ── */
+.e5doc{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:center;margin-top:2.5rem;padding:1.6rem;background:linear-gradient(135deg,rgba(13,30,56,.95),rgba(15,32,64,.85));border:1px solid var(--border);border-radius:var(--radius);position:relative;overflow:hidden}
+.e5doc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+.e5doc-thumb{position:relative;display:block;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45),var(--glow);transform:rotate(-2deg);transition:transform .35s ease;cursor:zoom-in;border:0;padding:0;background:#fff}
+.e5doc-thumb:hover,.e5doc-thumb:focus-visible{transform:rotate(0) scale(1.03)}
+.e5doc-thumb img{display:block;width:100%;height:auto}
+.e5doc-thumb::after{content:'🔍 Agrandir';position:absolute;inset:auto 0 0 0;padding:.5rem;font:700 .72rem var(--font-h);color:#fff;text-align:center;background:linear-gradient(transparent,rgba(5,13,26,.85));opacity:0;transition:opacity .25s}
+.e5doc-thumb:hover::after,.e5doc-thumb:focus-visible::after{opacity:1}
+.e5doc-kicker{font-family:var(--font-c);font-size:.68rem;letter-spacing:.15em;color:var(--gold);margin-bottom:.5rem}
+.e5doc h3{font-family:var(--font-h);font-size:1.35rem;line-height:1.3;margin-bottom:.6rem}
+.e5doc p{font-size:.86rem;color:#c0cfe2;line-height:1.7;margin-bottom:1rem}
+.e5doc-meta{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.e5doc-meta span{font-family:var(--font-c);font-size:.68rem;padding:.22rem .6rem;border-radius:4px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);color:var(--cyan)}
+.e5bars{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem;margin-bottom:1.3rem}
+.e5bar{text-align:center}
+.e5bar .track{height:70px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.e5bar .fill{width:100%;background:linear-gradient(0deg,var(--blue),var(--cyan));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.e5bar.on .fill{height:var(--h)}
+.e5bar .n{font:700 .95rem var(--font-h);margin-top:.35rem}
+.e5bar .c{font-family:var(--font-c);font-size:.65rem;color:var(--gold)}
+.e5doc-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.e5btn-main{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#04101f!important;border-color:transparent!important}
+.e5btn-main:hover{filter:brightness(1.1)}
+.e5modal{position:fixed;inset:0;z-index:9999;background:rgba(3,8,18,.88);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:2rem}
+.e5modal.open{display:flex}
+.e5modal-box{width:min(980px,100%);height:min(92vh,1300px);background:var(--navy2);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.e5modal-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid var(--border);font:700 .85rem var(--font-h)}
+.e5modal-bar button{background:none;border:1px solid var(--border);color:var(--white);border-radius:6px;padding:.3rem .7rem;cursor:pointer;font:700 .8rem var(--font-h)}
+.e5modal iframe{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:760px){.e5doc{grid-template-columns:1fr}.e5doc-thumb{max-width:240px;margin:0 auto}.e5bars{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.e5doc-thumb,.e5bar .fill{transition:none}}
 </style>
 </head>
 <body>
@@ -1783,6 +1815,30 @@ footer .legal p { max-width: 720px; margin: 0.6rem auto 0; line-height: 1.6; }
   <h2 class="page-title">Tableau de <span>synthèse</span></h2>
   <p class="page-sub">Mes réalisations professionnelles croisées avec les six compétences du bloc 1 « Support et mise à disposition de services informatiques ».</p>
 
+  <div class="e5doc fade-in">
+    <button type="button" class="e5doc-thumb" data-e5open aria-label="Agrandir le tableau de synthèse officiel">
+      <img src="tableau-synthese-apercu.jpg" alt="Aperçu du tableau de synthèse E5 officiel d'Ilyass BEN EL MEKKI" loading="lazy" width="720" height="1155">
+    </button>
+    <div>
+      <div class="e5doc-kicker">DOCUMENT OFFICIEL · ANNEXE VI-1 · ÉPREUVE E5</div>
+      <h3>Tableau de synthèse des réalisations professionnelles</h3>
+      <p>Le modèle officiel du BTS SIO, complété avec mes réalisations : 10 en formation (TP et projets personnels) et 5 pendant mon stage à la DSI de Saint-Ouen. Chaque ligne renvoie au tutoriel ou au rapport de stage correspondant sur ce portfolio.</p>
+      <div class="e5doc-meta"><span>Session 2027</span><span>Option SISR</span><span>15 réalisations</span><span>6 compétences du bloc 1</span></div>
+      <div class="e5bars" aria-label="Nombre de réalisations par compétence"><div class="e5bar" title="C1 · Patrimoine : 6 réalisation(s)"><div class="track"><div class="fill" style="--h:60%"></div></div><div class="n">6</div><div class="c">C1</div></div><div class="e5bar" title="C2 · Incidents : 5 réalisation(s)"><div class="track"><div class="fill" style="--h:50%"></div></div><div class="n">5</div><div class="c">C2</div></div><div class="e5bar" title="C3 · Présence en ligne : 1 réalisation(s)"><div class="track"><div class="fill" style="--h:10%"></div></div><div class="n">1</div><div class="c">C3</div></div><div class="e5bar" title="C4 · Mode projet : 1 réalisation(s)"><div class="track"><div class="fill" style="--h:10%"></div></div><div class="n">1</div><div class="c">C4</div></div><div class="e5bar" title="C5 · Mise à disposition : 10 réalisation(s)"><div class="track"><div class="fill" style="--h:100%"></div></div><div class="n">10</div><div class="c">C5</div></div><div class="e5bar" title="C6 · Dév. pro : 6 réalisation(s)"><div class="track"><div class="fill" style="--h:60%"></div></div><div class="n">6</div><div class="c">C6</div></div></div>
+      <div class="e5doc-actions">
+        <button type="button" class="projet-btn e5btn-main" data-e5open>👁️ Consulter le tableau</button>
+        <a href="Tableau%20de%20synthese%20E5%20-%20Ilyass%20BEN%20EL%20MEKKI.pdf" download class="projet-btn">📄 Télécharger en PDF</a>
+        <a href="Tableau%20de%20synthese%20E5%20-%20Ilyass%20BEN%20EL%20MEKKI.xlsx" download class="projet-btn">📊 Télécharger en Excel</a>
+      </div>
+    </div>
+  </div>
+  <div class="e5modal" id="e5modal" role="dialog" aria-modal="true" aria-label="Tableau de synthèse E5">
+    <div class="e5modal-box">
+      <div class="e5modal-bar"><span>Tableau de synthèse E5 – Ilyass BEN EL MEKKI</span><span><a href="Tableau%20de%20synthese%20E5%20-%20Ilyass%20BEN%20EL%20MEKKI.pdf" target="_blank" class="projet-btn" style="padding:.25rem .7rem">Ouvrir dans un onglet</a> <button type="button" data-e5close>✕ Fermer</button></span></div>
+      <iframe title="Tableau de synthèse E5 (PDF)" data-src="Tableau%20de%20synthese%20E5%20-%20Ilyass%20BEN%20EL%20MEKKI.pdf#view=FitH"></iframe>
+    </div>
+  </div>
+
   <div class="comp-legend">
     <div class="comp-legend-item fade-in"><span class="code">C1</span><span class="lbl">Gérer le patrimoine informatique</span></div>
     <div class="comp-legend-item fade-in"><span class="code">C2</span><span class="lbl">Répondre aux incidents et aux demandes d'assistance et d'évolution</span></div>
@@ -1792,11 +1848,6 @@ footer .legal p { max-width: 720px; margin: 0.6rem auto 0; line-height: 1.6; }
     <div class="comp-legend-item fade-in"><span class="code">C6</span><span class="lbl">Organiser son développement professionnel</span></div>
   </div>
 
-  <div class="synth-official fade-in" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 22px">
-    <span style="opacity:.85">Tableau de synthèse officiel (annexe VI-1, BTS SIO session 2027) :</span>
-    <a href="Tableau%20de%20synthese%20E5%20-%20Ilyass%20BEN%20EL%20MEKKI.pdf" target="_blank" class="projet-btn">📄 Version PDF</a>
-    <a href="Tableau%20de%20synthese%20E5%20-%20Ilyass%20BEN%20EL%20MEKKI.xlsx" download class="projet-btn">📊 Version Excel</a>
-  </div>
 
   <div class="table-wrap fade-in">
     <table class="synth-table">
@@ -2415,6 +2466,23 @@ document.getElementById('contactForm').addEventListener('submit', e => {
   });
   document.addEventListener('click', function () { if (pinned) { pinned = false; hide(); } });
   window.addEventListener('resize', function () { if (current) show(current); });
+})();
+</script>
+
+<script>
+(function(){
+  var m=document.getElementById('e5modal');if(!m)return;var f=m.querySelector('iframe'),last=null;
+  var pdf='Tableau%20de%20synthese%20E5%20-%20Ilyass%20BEN%20EL%20MEKKI.pdf';
+  function open(e){ if(window.matchMedia('(max-width:760px)').matches){window.open(pdf,'_blank');return;}
+    last=document.activeElement; if(!f.src)f.src=f.dataset.src; m.classList.add('open'); document.body.style.overflow='hidden'; m.querySelector('[data-e5close]').focus(); }
+  function close(){ m.classList.remove('open'); document.body.style.overflow=''; if(last)last.focus(); }
+  document.querySelectorAll('[data-e5open]').forEach(function(b){b.addEventListener('click',open)});
+  m.querySelector('[data-e5close]').addEventListener('click',close);
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
+  var bars=document.querySelectorAll('.e5bar');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){bars.forEach(function(b,i){setTimeout(function(){b.classList.add('on')},i*90)});io.disconnect();}})},{threshold:.3});if(bars[0])io.observe(bars[0]);}
+  else bars.forEach(function(b){b.classList.add('on')});
 })();
 </script>
 </body>
